@@ -4,16 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Chat</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa, #e4ecf5);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111827;
+}
+
+/* ---------- Card ---------- */
+.new-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* ---------- Heading ---------- */
+.new-card h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #3b82f6;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* ---------- Inputs ---------- */
+.new-card input,
+.new-card textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+    transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+.new-card textarea {
+    min-height: 120px;
+    resize: none;
+}
+
+.new-card input:focus,
+.new-card textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+/* ---------- Button ---------- */
+.new-card button {
+    width: 100%;
+    padding: 0.7rem;
+    border-radius: 12px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.new-card button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+</style>
 </head>
+
 <body>
+
+<div class="new-card">
+    <h1>New Chat</h1>
+
     <form method="post" action="/new">
-        <input name="from" type="text" placeholder="Senders Name">
-        <br>
-        <input name="to" type="text" placeholder="Receivers's name">
-        <br>
-        <textarea name="message" placeholder="Enter text Here" id=""></textarea>
-        <br>
-        <button>Create User</button>
+        <input name="from" type="text" placeholder="Sender's Name" required>
+        <input name="to" type="text" placeholder="Receiver's Name" required>
+        <textarea name="message" placeholder="Type your message here..." required></textarea>
+        <button>Create Chat</button>
     </form>
+</div>
+
 </body>
 </html>

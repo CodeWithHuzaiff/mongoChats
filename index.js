@@ -83,8 +83,10 @@ app.put("/chats/:id",async(req,res)=>{
 
 
 //DELETE ROUTE
-app.delete("/chats/:id",(req,res)=>{
-    
+app.delete("/chats/:id",async(req,res)=>{
+    let {id}=req.params;
+    let deletedChat= await Chat.findByIdAndDelete(id);
+    res.redirect("/chats");
 })
 
 

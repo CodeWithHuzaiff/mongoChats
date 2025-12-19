@@ -5,100 +5,214 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MongoChats</title>
 
-    <style>
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f6f8;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-        header {
-            background-color: #1f2937;
-            color: #ffffff;
-            padding: 20px;
-            text-align: center;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
 
-        header h1 {
-            margin: 0;
-        }
+body {
+    background: linear-gradient(135deg, #f5f7fa, #e4ecf5);
+    color: #333;
+    min-height: 100vh;
+}
 
-        main {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 15px;
-        }
+/* ---------- Header ---------- */
+header {
+    background: #ffffff;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
 
-        .chat-card {
-            background-color: #ffffff;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-        }
+header h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #3b82f6;
+}
 
-        .chat-card h3 {
-            margin-bottom: 5px;
-            color: #374151;
-        }
+header p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #555;
+}
 
-        .chat-card p {
-            margin-top: 0;
-            margin-bottom: 12px;
-            color: #4b5563;
-        }
+header button {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
 
-        .meta {
-            font-size: 14px;
-            color: #6b7280;
-        }
+header button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
 
-        footer {
-            text-align: center;
-            padding: 15px;
-            color: #6b7280;
-            font-size: 14px;
-        }
-    </style>
+/* ---------- Main ---------- */
+main {
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ---------- Chat Card ---------- */
+.chat-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* Labels */
+.chat-card h3 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-top: 0.9rem;
+}
+
+/* Values (From / To) */
+.chat-card p {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+    word-wrap: break-word;
+}
+
+/* Message emphasis */
+.chat-card p:nth-of-type(3) {
+    font-weight: 700;
+    background: #f1f5f9;
+    padding: 0.75rem;
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+/* ---------- Meta ---------- */
+.meta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin-top: 1rem;
+    line-height: 1.5;
+}
+
+.meta strong {
+    font-weight: 600;
+    color: #374151;
+}
+
+/* ---------- Buttons ---------- */
+.chat-card form {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.chat-card button {
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.chat-card form:first-of-type button {
+    background: #22c55e;
+    color: white;
+}
+
+.chat-card form:first-of-type button:hover {
+    background: #16a34a;
+}
+
+.chat-card form:last-of-type button {
+    background: #ef4444;
+    color: white;
+    margin-left: 0.4rem;
+}
+
+.chat-card form:last-of-type button:hover {
+    background: #dc2626;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6b7280;
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <h1>📨 MongoChats</h1>
-        <p>Total Chats: <%= chats.length %></p>
-        <form method="get" action="/chats/new">
-            <button>New chat</button>
-        </form>
-    </header>
+<header>
+    <h1>📨 MongoChats</h1>
+    <p>Total Chats: <%= chats.length %></p>
+    <form method="get" action="/chats/new">
+        <button>New chat</button>
+    </form>
+</header>
 
-    <main>
-        <% for(let i = 0; i < chats.length; i++) { %>
-            <div class="chat-card">
-                <h3>From</h3>
-                <p><%= chats[i].from %></p>
+<main>
+    <% for(let i = 0; i < chats.length; i++) { %>
+        <div class="chat-card">
+            <h3>From</h3>
+            <p><%= chats[i].from %></p>
 
-                <h3>To</h3>
-                <p><%= chats[i].to %></p>
+            <h3>To</h3>
+            <p><%= chats[i].to %></p>
 
-                <h3>Message</h3>
-                <p><%= chats[i].message %></p>
+            <h3>Message</h3>
+            <p><%= chats[i].message %></p>
 
-                <p class="meta">
-                    <strong>Chat ID:</strong> <%= chats[i]._id %><br>
-                    <strong>Time:</strong> <%= chats[i].created_at.toString().split(" ")[4]%>
-                    <strong>Date:</strong> <%= chats[i].created_at.toString().split(" ").slice(0,4)%>
-                </p>
-                <form method="get" action="/chats/<%= chats[i]._id %>/edit">
-                    <button>Edit</button>
-                </form>
-            </div>
-        <% } %>
-    </main>
+            <p class="meta">
+                <strong>Chat ID:</strong> <%= chats[i]._id %><br>
+                <strong>Time:</strong> <%= chats[i].created_at.toString().split(" ")[4] %>
+                &nbsp; | &nbsp;
+                <strong>Date:</strong> <%= chats[i].created_at.toString().split(" ").slice(0,4).join(" ") %>
+            </p>
 
-    <footer>
-        <p>© MongoChats • made with 💤</p>
-    </footer>
+            <form method="get" action="/chats/<%= chats[i]._id %>/edit">
+                <button>Edit</button>
+            </form>
+            <form method="post" action="/chats/<%= chats[i]._id %>?_method=DELETE">
+                <button>Delete</button>
+            </form>
+        </div>
+    <% } %>
+</main>
+
+<footer>
+    <p>© MongoChats • made with 💤</p>
+</footer>
 
 </body>
 </html>
