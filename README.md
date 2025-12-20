@@ -71,7 +71,7 @@ or
 nodemon app.js
 
 6. Open in browser
-http://localhost:3000/chats
+http://localhost:8080/chats
 
 ---
 
